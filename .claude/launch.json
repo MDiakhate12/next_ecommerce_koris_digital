@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "Next.js Dev",
+      "runtimeExecutable": "/Users/mdiakhate.externe/Projects/next_ecommerce_koris_digital/start-dev.sh",
+      "runtimeArgs": [],
+      "port": 3000
+    }
+  ]
+}
