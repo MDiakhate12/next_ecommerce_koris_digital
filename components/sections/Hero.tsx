@@ -1,16 +1,25 @@
 'use client';
 import { useEffect, useRef } from 'react';
 import Link from 'next/link';
+import { usePromotion } from '@/hooks/usePromotion';
 
 export default function Hero() {
   const barRef = useRef<HTMLDivElement>(null);
+  const promo = usePromotion();
+
+  const placesRestantes = promo?.placesRestantes ?? 7;
+  const nombrePlaces   = promo?.nombrePlaces ?? 10;
+  const placesPrises   = nombrePlaces - placesRestantes;
+  const prixPromo      = promo?.prixPromo ?? 500;
+  const prixOriginal   = promo?.prixOriginal ?? 990;
+  const fillPct        = Math.round((placesPrises / nombrePlaces) * 100);
 
   useEffect(() => {
     const t = setTimeout(() => {
-      if (barRef.current) barRef.current.style.width = '30%';
+      if (barRef.current) barRef.current.style.width = `${fillPct}%`;
     }, 400);
     return () => clearTimeout(t);
-  }, []);
+  }, [fillPct]);
 
   return (
     <section className="hero">
@@ -25,8 +34,9 @@ export default function Hero() {
           <span className="highlight">opérationnelle en 7 jours.</span>
         </h1>
         <p className="hero__sub">
-          Un site e-commerce 100% fonctionnel pour <strong>500€</strong> au lieu de <s className="price-strike">990€</s>.<br />
-          Prêt à vendre dès la première semaine. Offre limitée à 10 entrepreneurs sérieux.
+          Un site e-commerce 100% fonctionnel pour <strong>{prixPromo}€</strong> au lieu de{' '}
+          <s className="price-strike">{prixOriginal}€</s>.<br />
+          Prêt à vendre dès la première semaine. Offre limitée à {nombrePlaces} entrepreneurs sérieux.
         </p>
         <div className="hero__ctas">
           <Link href="#formulaire" className="btn btn--primary">Je veux ma boutique →</Link>
@@ -38,12 +48,14 @@ export default function Hero() {
               <span className="fire"><i className="ph ph-fire"></i></span>
               Places disponibles ce mois-ci
             </div>
-            <div className="spots-bar__count">7 / 10 restantes</div>
+            <div className="spots-bar__count">{placesRestantes} / {nombrePlaces} restantes</div>
           </div>
           <div className="spots-progress">
             <div className="spots-progress__bar" ref={barRef}></div>
           </div>
-          <p className="spots-bar__sub">3 places déjà prises · Offre non reconduite une fois complète</p>
+          <p className="spots-bar__sub">
+            {placesPrises} place{placesPrises > 1 ? 's' : ''} déjà {placesPrises > 1 ? 'prises' : 'prise'} · Offre non reconduite une fois complète
+          </p>
         </div>
       </div>
     </section>

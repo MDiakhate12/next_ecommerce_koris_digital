@@ -17,8 +17,7 @@ export default function Selection() {
         <Tag>Profils recherchés</Tag>
         <h2 className="section__title">Cette offre est pour vous<br />si vous cochez ces cases.</h2>
         <p className="selection__intro">
-          Pour livrer un résultat de qualité en 7 jours, je sélectionne des profils sérieux.
-          Pas de filtre arbitraire — juste les conditions d&apos;un projet réussi.
+          Pour de meilleurs résultats, assurez-vous de remplir ces conditions.
         </p>
         <ul className="checklist">
           {items.map((item) => (
@@ -29,7 +28,7 @@ export default function Selection() {
           ))}
         </ul>
         <Link href="#formulaire" className="btn btn--primary" style={{ fontSize: '1rem', padding: '16px 32px' }}>
-          Postuler maintenant →
+          Je remplis les conditions et je postule →
         </Link>
       </div>
     </section>

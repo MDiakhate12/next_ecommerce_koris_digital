@@ -1,7 +1,19 @@
+'use client';
 import Link from 'next/link';
 import Tag from '@/components/ui/Tag';
+import type { VagueStats } from '@/lib/types';
+import { usePromotion } from '@/hooks/usePromotion';
 
 export default function BonusScarcity() {
+  const promo = usePromotion();
+
+  const nombrePlaces   = promo?.nombrePlaces ?? 10;
+  const bonusParrainage = promo?.bonusParrainage ?? 50;
+  const vagues: VagueStats[] = promo?.vagues ?? [
+    { nom: 'Vague 1', label: 'Semaines 1 & 2', nombrePlaces: 5, placesRestantes: 5, inscriptions: 0, dateDebut: '', dateFin: '' },
+    { nom: 'Vague 2', label: 'Semaines 3 & 4', nombrePlaces: 5, placesRestantes: 5, inscriptions: 0, dateDebut: '', dateFin: '' },
+  ];
+
   return (
     <section className="section--tight section">
       <div className="container">
@@ -11,10 +23,10 @@ export default function BonusScarcity() {
           <div className="bonus-card">
             <div className="bonus-card__icon"><i className="ph ph-handshake"></i></div>
             <div className="bonus-card__body">
-              <h4>− 50€ par parrainage validé</h4>
+              <h4>− {bonusParrainage}€ par parrainage validé</h4>
               <p>
                 Vous connaissez un entrepreneur qui correspond au profil ? Partagez l&apos;offre.
-                Si votre filleul est accepté et passe commande, vous récupérez 50€ directement déduits de votre facture (ou remboursés si déjà réglée).
+                Si votre filleul est accepté et passe commande, vous récupérez {bonusParrainage}€ directement déduits de votre facture (ou remboursés si déjà réglée).
               </p>
             </div>
           </div>
@@ -22,29 +34,34 @@ export default function BonusScarcity() {
 
         <div className="scarcity" id="places">
           <div className="scarcity__card">
-            <Tag style={{ borderColor: 'rgba(232,93,93,.3)', color: 'var(--red)', background: 'rgba(232,93,93,.06)' }}>Rareté</Tag>
-            <h2 className="scarcity__title">10 places. Ce mois-ci seulement.</h2>
+            <Tag style={{ borderColor: 'rgba(232,93,93,.3)', color: 'var(--red)', background: 'rgba(232,93,93,.06)' }}>Nombre de places limité</Tag>
+            <h2 className="scarcity__title">{nombrePlaces} places disponibles.</h2>
             <p className="scarcity__desc">
-              Pour garantir la qualité de chaque livraison, je limite cette offre à 10 entrepreneurs par mois.
-              Une fois les 10 places prises, l&apos;offre est fermée sans exception.
+              Les vagues se font par ordre d'arrivée.
             </p>
             <div className="waves">
-              <div className="wave">
-                <div className="wave__label">Vague 1</div>
-                <div className="wave__title">Semaines 1 &amp; 2</div>
-                <div className="wave__sub">3 / 5 places restantes</div>
-                <div className="wave__progress">
-                  <div className="wave__bar" style={{ width: '40%', background: 'var(--red)' }}></div>
-                </div>
-              </div>
-              <div className="wave">
-                <div className="wave__label">Vague 2</div>
-                <div className="wave__title">Semaines 3 &amp; 4</div>
-                <div className="wave__sub">5 / 5 places disponibles</div>
-                <div className="wave__progress">
-                  <div className="wave__bar" style={{ width: '0%' }}></div>
-                </div>
-              </div>
+              {vagues.map((vague) => {
+                const fillPct = Math.round((vague.inscriptions / vague.nombrePlaces) * 100);
+                const isRed = vague.inscriptions > 0;
+                return (
+                  <div className="wave" key={vague.nom}>
+                    <div className="wave__label">{vague.nom}</div>
+                    <div className="wave__title">{vague.label}</div>
+                    <div className="wave__sub">
+                      {vague.placesRestantes} / {vague.nombrePlaces} place{vague.nombrePlaces > 1 ? 's' : ''} restante{vague.nombrePlaces > 1 ? 's' : ''}
+                    </div>
+                    <div className="wave__progress">
+                      <div
+                        className="wave__bar"
+                        style={{
+                          width: `${fillPct}%`,
+                          background: isRed ? 'var(--red)' : 'var(--accent)',
+                        }}
+                      ></div>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
             <Link href="#formulaire" className="btn btn--primary" style={{ fontSize: '1rem', padding: '16px 32px', boxShadow: '0 0 30px rgba(232,93,93,.25)' }}>
               Sécuriser ma place →

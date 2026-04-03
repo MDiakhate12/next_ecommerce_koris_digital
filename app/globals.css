@@ -334,13 +334,18 @@ img { max-width: 100%; display: block; }
 .footer__links a:hover { color: var(--white); }
 .footer__copy { font-size: .78rem; color: #444; width: 100%; margin-top: 8px; }
 
+/* LEGAL PAGES */
+.legal-content h2 { margin-top: 2.5rem; margin-bottom: .75rem; font-size: 1.1rem; font-weight: 700; }
+.legal-content p, .legal-content ul { color: var(--muted); line-height: 1.75; margin-bottom: 1rem; }
+.legal-content ul { padding-left: 1.4rem; }
+
 /* SECTION HEADINGS */
 .section__title { font-size: var(--fs-lg); font-weight: 800; letter-spacing: -.025em; margin-bottom: 16px; }
 .section__subtitle { font-size: 1rem; color: var(--muted); max-width: 560px; margin: 0 auto 48px; }
 
 /* TOAST */
 .toast {
-  position: fixed; bottom: 28px; right: 28px;
+  position: fixed; bottom: 28px; left: 28px;
   background: var(--card); border: 1px solid var(--border);
   border-radius: 12px; padding: 14px 20px;
   display: flex; align-items: center; gap: 12px;
