@@ -9,12 +9,24 @@ export default function ContactForm() {
   const [loading, setLoading] = useState(false);
   const successRef = useRef<HTMLDivElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
+  const prenomRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     if (submitted && successRef.current) {
       successRef.current.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
   }, [submitted]);
+
+  useEffect(() => {
+    function handleClick(e: MouseEvent) {
+      const link = (e.target as Element).closest('a[href="#formulaire"]');
+      if (link) {
+        setTimeout(() => prenomRef.current?.focus({ preventScroll: true }), 500);
+      }
+    }
+    document.addEventListener('click', handleClick);
+    return () => document.removeEventListener('click', handleClick);
+  }, []);
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -28,7 +40,6 @@ export default function ContactForm() {
       email:        (form.elements.namedItem('email') as HTMLInputElement).value,
       activite:     (form.elements.namedItem('activite') as HTMLSelectElement).value,
       budget:       (form.elements.namedItem('budget') as HTMLSelectElement).value,
-      dispo:        (form.elements.namedItem('dispo') as HTMLSelectElement).value,
       emailParrain: (form.elements.namedItem('emailParrain') as HTMLInputElement).value || undefined,
     };
 
@@ -74,12 +85,11 @@ export default function ContactForm() {
   }
 
   return (
-    <section className="section form-section" id="formulaire">
+    <section className="section form-section">
       <div className="container">
-        <Tag>Candidature</Tag>
-        <h2 className="form-section__title">Postulez maintenant.</h2>
+        <Tag><span id="formulaire">Candidature</span></Tag>
         <p className="form-section__sub">
-          Remplissez ce formulaire. Je reviens vers vous sous 24h pour valider votre profil et démarrer.
+        ✔Je remplis les conditions · ✔Je postule
         </p>
         <div className="form-card">
           {submitted ? (
@@ -87,7 +97,7 @@ export default function ContactForm() {
               <div style={{ fontSize: '2.5rem', marginBottom: '16px' }}>🎉</div>
               <h3 style={{ fontSize: '1.3rem', fontWeight: 800, marginBottom: '10px' }}>Candidature reçue !</h3>
               <p style={{ color: 'var(--muted)', fontSize: '.95rem', maxWidth: '340px', margin: '0 auto', lineHeight: '1.65' }}>
-                Je reviens vers vous sous 24h pour valider votre profil et planifier le démarrage.
+                Gardez votre téléphone au bout des doigts : nous répondons sous 24h pour valider votre profil et planifier le démarrage.
               </p>
             </div>
           ) : (
@@ -95,7 +105,7 @@ export default function ContactForm() {
               <div className="form__row">
                 <div className="form__group">
                   <label className="form__label" htmlFor="prenom">Prénom</label>
-                  <input type="text" id="prenom" name="prenom" className="form__input" placeholder="Marie" required />
+                  <input ref={prenomRef} type="text" id="prenom" name="prenom" className="form__input" placeholder="Marie" required />
                 </div>
                 <div className="form__group">
                   <label className="form__label" htmlFor="nom">Nom</label>
@@ -124,15 +134,6 @@ export default function ContactForm() {
                   <option>500€ en une fois</option>
                   <option>2× 250€ sans frais</option>
                   <option>3× 167€ sans frais</option>
-                </select>
-              </div>
-              <div className="form__group">
-                <label className="form__label" htmlFor="dispo">Disponibilité</label>
-                <select id="dispo" name="dispo" className="form__select" required defaultValue="">
-                  <option value="" disabled>Quand pouvez-vous démarrer ?</option>
-                  <option>Cette semaine</option>
-                  <option>La semaine prochaine</option>
-                  <option>Dans 2 semaines</option>
                 </select>
               </div>
               <div className="form__group">

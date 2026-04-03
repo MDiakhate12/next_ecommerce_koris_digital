@@ -9,10 +9,10 @@ export async function POST(request: NextRequest) {
     await dbConnect();
     const body = await request.json();
 
-    const { prenom, nom, email, activite, budget, dispo, emailParrain } = body;
+    const { prenom, nom, email, activite, budget, emailParrain } = body;
 
     // Validation basique
-    if (!prenom || !nom || !email || !activite || !budget || !dispo) {
+    if (!prenom || !nom || !email || !activite || !budget) {
       return NextResponse.json({ success: false, error: 'Champs obligatoires manquants.' }, { status: 400 });
     }
 
@@ -60,7 +60,6 @@ export async function POST(request: NextRequest) {
       email,
       activite,
       budget,
-      disponibilite: dispo,
       promotionId: promotion._id,
       ...(emailParrain && { emailParrain }),
       ...(parrainId && { parrainId }),

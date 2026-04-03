@@ -2,8 +2,6 @@ import mongoose, { Schema, model, models, Document, Types } from 'mongoose';
 
 export type StatutInscription = 'en_attente' | 'accepte' | 'refuse';
 export type OptionBudget = '500€ en une fois' | '2× 250€ sans frais' | '3× 167€ sans frais';
-export type Disponibilite = 'Cette semaine' | 'La semaine prochaine' | 'Dans 2 semaines';
-
 export interface IInscription extends Document {
   prenom: string;
   nom: string;
@@ -11,8 +9,6 @@ export interface IInscription extends Document {
   activite: string;
   produits: string;
   budget: OptionBudget;
-  disponibilite: Disponibilite;
-  message: string;
   // Promotion associée
   promotionId?: Types.ObjectId;
   // Parrainage
@@ -32,7 +28,6 @@ const InscriptionSchema = new Schema<IInscription>(
     email:         { type: String, required: true, trim: true, lowercase: true },
     activite:      { type: String, required: true },
     budget:        { type: String, required: true },
-    disponibilite: { type: String, required: true },
     promotionId:   { type: Schema.Types.ObjectId, ref: 'Promotion' },
     emailParrain:  { type: String, trim: true, lowercase: true },
     parrainId:     { type: Schema.Types.ObjectId, ref: 'Inscription' },
