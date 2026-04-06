@@ -11,9 +11,13 @@ export default function Empathy() {
           Il vous manque juste la vitrine.
         </h2>
         <p className="empathy__body">
+<<<<<<< Updated upstream
           Vous êtes freelance, artisan, créateur ou e-commerçant en démarrage.
           Vous savez exactement ce que vous vendez — mais vos ventes dépendent encore
           des réseaux sociaux, du bouche-à-oreille, ou du temps que vous n&apos;avez pas.
+=======
+          La réalité quand on est freelance, artisan, petit producteur, créateur de contenu en début d&apos;activité ou avec peu de budget :
+>>>>>>> Stashed changes
         </p>
         <ul className="pain-list">
           <li><span className="icon"><i className="ph ph-prohibit"></i></span> Les agences demandent 2 000€, 3 000€ ou plus — hors budget.</li>
