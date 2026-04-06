@@ -1,4 +1,4 @@
-import mongoose, { Schema, model, models, Document, Types } from 'mongoose';
+import { Schema, model, models, Document, Types } from 'mongoose';
 
 export type StatutInscription = 'en_attente' | 'accepte' | 'refuse';
 export type OptionBudget = '500€ en une fois' | '2× 250€ sans frais' | '3× 167€ sans frais';
