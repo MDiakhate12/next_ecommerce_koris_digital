@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import dbConnect from '@/lib/mongodb';
-import Promotion from '@/lib/models/Promotion';
+import Promotion, { IVague } from '@/lib/models/Promotion';
 import Inscription from '@/lib/models/Inscription';
 
 export const revalidate = 0; // Toujours fresh
@@ -25,7 +25,7 @@ export async function GET() {
     // Calcul des places par vague — remplissage séquentiel :
     // les N premières inscriptions remplissent Vague 1, puis Vague 2, etc.
     let inscriptionsRestantes = totalInscriptions;
-    const vaguesAvecStats = (promo.vagues ?? []).map((vague) => {
+    const vaguesAvecStats = (promo.vagues ?? []).map((vague: IVague) => {
       const inscriptionsVague = Math.min(vague.nombrePlaces, Math.max(0, inscriptionsRestantes));
       inscriptionsRestantes -= inscriptionsVague;
       return {

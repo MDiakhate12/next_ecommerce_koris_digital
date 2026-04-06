@@ -32,7 +32,7 @@ export default function BonusScarcity() {
             <Tag style={{ borderColor: 'rgba(232,93,93,.3)', color: 'var(--red)', background: 'rgba(232,93,93,.06)' }}>Places limitées</Tag>
             <h2 className="scarcity__title">{placesRestantes} place{placesRestantes > 1 ? 's' : ''} restante{placesRestantes > 1 ? 's' : ''}.</h2>
             <p className="scarcity__desc">
-              Pour garantir la qualité de chaque livraison, l'offre est limitée à {nombrePlaces} entrepreneurs par mois.
+              Pour garantir la qualité de chaque livraison, l&apos;offre est limitée à {nombrePlaces} entrepreneurs par mois.
               Une fois les {nombrePlaces} places prises, l&apos;offre est fermée sans exception. Ce mois-ci seulement.
             </p>
             <div className="wave" style={{ marginBottom: '32px' }}>
