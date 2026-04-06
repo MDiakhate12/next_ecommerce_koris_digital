@@ -11,7 +11,7 @@ export default function Empathy() {
           Il vous manque juste la vitrine.
         </h2>
         <p className="empathy__body">
-          Freelance, Artisan ou Créateur : vous maîtrisez votre offre, mais vos ventes dépendent encore trop des réseaux, du bouche-à-oreille, ou de votre temps limité.
+          La réalité quand on est freelance, artisan, petit producteur, créateur de contenu en début d'activité ou avec peu de budget :
         </p>
         <ul className="pain-list">
           <li><span className="icon feature-item__icon"><i className="ph ph-prohibit"></i></span> Les agences demandent 2 000€, 3 000€ ou plus (hors budget).</li>

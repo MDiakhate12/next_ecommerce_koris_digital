@@ -1,24 +1,40 @@
 import nodemailer from 'nodemailer';
 
 const transporter = nodemailer.createTransport({
-  service: 'gmail',
+  host: process.env.SMTP_HOST,
+  port: Number(process.env.SMTP_PORT),
+  secure: process.env.SMTP_SECURE === 'true', // TLS
   auth: {
     user: process.env.SMTP_USER,
-    pass: process.env.SMTP_PASS, // Mot de passe d'application Gmail (pas le mot de passe du compte)
+    pass: process.env.SMTP_PASS,
   },
 });
+
+// ─── Types ────────────────────────────────────────────────────────────────────
 
 interface InscriptionData {
   prenom: string;
   nom: string;
   email: string;
   activite: string;
-  produits: string;
   budget: string;
-  disponibilite: string;
-  message: string;
   emailParrain?: string;
 }
+
+interface FilleulInfo {
+  prenomAbr: string; // "Marie D."
+  date: string;      // "3 avril 2026"
+}
+
+interface ParrainData {
+  parrainPrenom: string;
+  parrainNom: string;
+  parrainEmail: string;
+  filleuls: FilleulInfo[];
+  remiseTotal: number;
+}
+
+// ─── Admin ────────────────────────────────────────────────────────────────────
 
 export async function sendNotificationAdmin(data: InscriptionData) {
   await transporter.sendMail({
@@ -48,20 +64,8 @@ export async function sendNotificationAdmin(data: InscriptionData) {
             <td style="padding: 12px 16px; font-size: 14px;">${data.activite}</td>
           </tr>
           <tr style="border-bottom: 1px solid #f0f0f0; background: #fafafa;">
-            <td style="padding: 12px 16px; color: #888; font-size: 13px;">Produits</td>
-            <td style="padding: 12px 16px; font-size: 14px;">${data.produits}</td>
-          </tr>
-          <tr style="border-bottom: 1px solid #f0f0f0;">
             <td style="padding: 12px 16px; color: #888; font-size: 13px;">Budget</td>
             <td style="padding: 12px 16px; font-size: 14px; font-weight: 600; color: #4ade80;">${data.budget}</td>
-          </tr>
-          <tr style="border-bottom: 1px solid #f0f0f0; background: #fafafa;">
-            <td style="padding: 12px 16px; color: #888; font-size: 13px;">Disponibilité</td>
-            <td style="padding: 12px 16px; font-size: 14px;">${data.disponibilite}</td>
-          </tr>
-          <tr style="border-bottom: 1px solid #f0f0f0;">
-            <td style="padding: 12px 16px; color: #888; font-size: 13px; vertical-align: top;">Message</td>
-            <td style="padding: 12px 16px; font-size: 14px; line-height: 1.6;">${data.message}</td>
           </tr>
           ${data.emailParrain ? `
           <tr style="background: #fffbea;">
@@ -79,6 +83,8 @@ export async function sendNotificationAdmin(data: InscriptionData) {
     `,
   });
 }
+
+// ─── Candidat ─────────────────────────────────────────────────────────────────
 
 export async function sendConfirmationCandidat(data: InscriptionData) {
   await transporter.sendMail({
@@ -100,15 +106,80 @@ export async function sendConfirmationCandidat(data: InscriptionData) {
 
         <div style="background: #161616; border: 1px solid rgba(255,255,255,.07); border-radius: 10px; padding: 20px 24px; margin-bottom: 28px;">
           <p style="margin: 0 0 8px; font-size: 13px; color: #666; text-transform: uppercase; letter-spacing: .08em;">Récapitulatif</p>
-          <p style="margin: 4px 0; font-size: 14px; color: #ccc;">📦 <strong style="color: #fff;">Produits :</strong> ${data.produits}</p>
+          <p style="margin: 4px 0; font-size: 14px; color: #ccc;">💼 <strong style="color: #fff;">Activité :</strong> ${data.activite}</p>
           <p style="margin: 4px 0; font-size: 14px; color: #ccc;">💳 <strong style="color: #fff;">Budget :</strong> ${data.budget}</p>
-          <p style="margin: 4px 0; font-size: 14px; color: #ccc;">📅 <strong style="color: #fff;">Disponibilité :</strong> ${data.disponibilite}</p>
         </div>
 
         <p style="font-size: 14px; color: #888; line-height: 1.6;">
           À très vite,<br />
           <strong style="color: #a78bfa;">Koris Digital</strong><br />
-          <a href="mailto:contact@korisdigital.fr" style="color: #7c6af7; text-decoration: none;">contact@korisdigital.fr</a>
+          <a href="mailto:contact@korisdigital.com" style="color: #7c6af7; text-decoration: none;">contact@korisdigital.com</a>
+        </p>
+      </div>
+    `,
+  });
+}
+
+// ─── Parrain ──────────────────────────────────────────────────────────────────
+
+export async function sendCongratulationsParrain(data: ParrainData) {
+  const { parrainPrenom, parrainEmail, filleuls, remiseTotal } = data;
+  const dernierFilleul = filleuls[filleuls.length - 1];
+  const count = filleuls.length;
+
+  const filleulsRows = filleuls
+    .map(
+      (f) => `
+      <tr style="border-bottom: 1px solid rgba(255,255,255,.06);">
+        <td style="padding: 10px 16px; font-size: 14px; color: #e2e2e2;">${f.prenomAbr}</td>
+        <td style="padding: 10px 16px; font-size: 13px; color: #888;">${f.date}</td>
+      </tr>`
+    )
+    .join('');
+
+  await transporter.sendMail({
+    from: `"Koris Digital" <${process.env.SMTP_USER}>`,
+    to: parrainEmail,
+    subject: `🎉 Nouveau filleul — votre remise Koris Digital`,
+    html: `
+      <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; background: #080808; padding: 40px 32px; border-radius: 12px; color: #f5f5f5;">
+        <h2 style="color: #a78bfa; margin-bottom: 4px;">Félicitations ${parrainPrenom} ! 🎉</h2>
+        <p style="color: #888; margin-bottom: 28px; font-size: 14px;">Koris Digital — Programme de parrainage</p>
+
+        <p style="font-size: 16px; line-height: 1.7; margin-bottom: 24px;">
+          <strong style="color: #fff;">${dernierFilleul.prenomAbr}</strong> vient de postuler grâce à vous.
+          Votre parrainage est en route !
+        </p>
+
+        <div style="background: #161616; border: 1px solid rgba(255,255,255,.07); border-radius: 10px; overflow: hidden; margin-bottom: 28px;">
+          <p style="margin: 0; padding: 14px 16px; font-size: 12px; color: #666; text-transform: uppercase; letter-spacing: .08em; border-bottom: 1px solid rgba(255,255,255,.06);">
+            Vos filleuls
+          </p>
+          <table style="width: 100%; border-collapse: collapse;">
+            <tr style="background: rgba(124,106,247,.12);">
+              <th style="padding: 10px 16px; text-align: left; font-size: 12px; color: #a78bfa; text-transform: uppercase; letter-spacing: .06em;">Filleul</th>
+              <th style="padding: 10px 16px; text-align: left; font-size: 12px; color: #a78bfa; text-transform: uppercase; letter-spacing: .06em;">Date</th>
+            </tr>
+            ${filleulsRows}
+          </table>
+        </div>
+
+        <div style="background: rgba(74,222,128,.07); border: 1px solid rgba(74,222,128,.2); border-radius: 10px; padding: 20px 24px; margin-bottom: 28px; text-align: center;">
+          <p style="margin: 0 0 4px; font-size: 13px; color: #888;">Réduction cumulée</p>
+          <p style="margin: 0; font-size: 32px; font-weight: 800; color: #4ade80;">${count} × 50€ = ${remiseTotal}€</p>
+          <p style="margin: 8px 0 0; font-size: 13px; color: #666;">
+            ${count} filleul${count > 1 ? 's' : ''} parrainé${count > 1 ? 's' : ''}
+          </p>
+        </div>
+
+        <p style="font-size: 13px; color: #666; line-height: 1.7; margin-bottom: 28px;">
+          La remise sera déduite de votre facture — ou remboursée si vous avez déjà réglé — dès que votre filleul est officiellement accepté.
+        </p>
+
+        <p style="font-size: 14px; color: #888; line-height: 1.6;">
+          Merci pour votre confiance,<br />
+          <strong style="color: #a78bfa;">Koris Digital</strong><br />
+          <a href="mailto:contact@korisdigital.com" style="color: #7c6af7; text-decoration: none;">contact@korisdigital.com</a>
         </p>
       </div>
     `,

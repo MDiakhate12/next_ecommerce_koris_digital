@@ -6,8 +6,8 @@ export default function Footer() {
       <div className="footer">
         <div className="footer__logo">Koris Digital</div>
         <div className="footer__links">
-          <Link href="#offre">L&apos;offre</Link>
-          <Link href="#formulaire">Postuler</Link>
+          <Link href="/#offre">L&apos;offre</Link>
+          <Link href="/#formulaire">Postuler</Link>
           <Link href="/mentions-legales">Mentions légales</Link>
           <Link href="/politique-confidentialite">Confidentialité</Link>
           <Link href="/cgv">CGV</Link>

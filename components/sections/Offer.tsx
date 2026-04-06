@@ -17,7 +17,7 @@ export default function Offer() {
     <section className="section offer" id="offre">
       <div className="container">
         <Tag>Ce que vous obtenez</Tag>
-        <h2 className="section__title">Un e-commerce complet.<br />Livré en 7 jours.</h2>
+        <h2 className="section__title">Un site e-commerce complet.</h2>
         <p className="section__subtitle">Tout ce qu&apos;il vous faut pour commencer à vendre en ligne rapidement.</p>
         <div className="offer__card">
           <div className="features-grid">

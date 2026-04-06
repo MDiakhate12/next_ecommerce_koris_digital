@@ -2,6 +2,7 @@
 import { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePromotion } from '@/hooks/usePromotion';
+import Bonus from '../ui/Bonus';
 
 export default function Hero() {
   const barRef = useRef<HTMLDivElement>(null);
@@ -21,6 +22,8 @@ export default function Hero() {
     return () => clearTimeout(t);
   }, [fillPct]);
 
+  const bonusParrainage = promo?.bonusParrainage ?? 50;
+
   return (
     <section className="hero">
       <div className="glow-purple"></div>
@@ -36,7 +39,7 @@ export default function Hero() {
         <p className="hero__sub">
           Un site e-commerce 100% fonctionnel pour <strong>{prixPromo}€</strong> au lieu de{' '}
           <s className="price-strike">{prixOriginal}€</s>.<br />
-          Prêt à vendre dès la première semaine. Offre limitée à {nombrePlaces} entrepreneurs sérieux.
+          Votre site en une semaine. Offre limitée à <strong>{nombrePlaces} entrepreneurs éligibles</strong>.
         </p>
         <div className="hero__ctas">
           <Link href="#formulaire" className="btn btn--primary">Je veux ma boutique →</Link>
@@ -57,6 +60,13 @@ export default function Hero() {
             {placesPrises} place{placesPrises > 1 ? 's' : ''} déjà {placesPrises > 1 ? 'prises' : 'prise'} · Offre non reconduite une fois complète
           </p>
         </div>
+      </div>
+      <div className="container" style={{ textAlign: 'center', marginTop: '30px' }}>
+        <Bonus>
+          <p>
+            Partagez l&apos;offre et récupérez <strong>{bonusParrainage}€</strong> par parrainage validé.
+          </p>
+        </Bonus>
       </div>
     </section>
   );

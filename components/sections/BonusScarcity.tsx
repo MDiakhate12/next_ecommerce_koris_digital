@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import Tag from '@/components/ui/Tag';
 import { usePromotion } from '@/hooks/usePromotion';
+import Bonus from '../ui/Bonus';
 
 export default function BonusScarcity() {
   const promo = usePromotion();
@@ -18,16 +19,12 @@ export default function BonusScarcity() {
         <div style={{ textAlign: 'center', marginBottom: '60px' }}>
           <Tag>Bonus</Tag>
           <h2 className="section__title" style={{ marginBottom: '28px' }}>Un geste pour les solidaires.</h2>
-          <div className="bonus-card">
-            <div className="bonus-card__icon"><i className="ph ph-handshake"></i></div>
-            <div className="bonus-card__body">
-              <h4>− {bonusParrainage}€ par parrainage validé</h4>
-              <p>
-                Vous connaissez un entrepreneur qui correspond au profil ? Partagez l&apos;offre.
-                Si votre filleul est accepté et passe commande, vous récupérez {bonusParrainage}€ directement déduits de votre facture (ou remboursés si déjà réglée).
-              </p>
-            </div>
-          </div>
+          <Bonus>
+          <p>
+            Vous connaissez un entrepreneur qui correspond au profil ? Partagez l&apos;offre.
+            Si votre filleul est accepté et passe commande, vous récupérez {bonusParrainage}€ directement déduits de votre facture (ou remboursés si déjà réglée).
+          </p>
+        </Bonus>
         </div>
 
         <div className="scarcity" id="places">
@@ -35,7 +32,7 @@ export default function BonusScarcity() {
             <Tag style={{ borderColor: 'rgba(232,93,93,.3)', color: 'var(--red)', background: 'rgba(232,93,93,.06)' }}>Places limitées</Tag>
             <h2 className="scarcity__title">{placesRestantes} place{placesRestantes > 1 ? 's' : ''} restante{placesRestantes > 1 ? 's' : ''}.</h2>
             <p className="scarcity__desc">
-              Pour garantir la qualité de chaque livraison, je limite cette offre à {nombrePlaces} entrepreneurs par mois.
+              Pour garantir la qualité de chaque livraison, l'offre est limitée à {nombrePlaces} entrepreneurs par mois.
               Une fois les {nombrePlaces} places prises, l&apos;offre est fermée sans exception. Ce mois-ci seulement.
             </p>
             <div className="wave" style={{ marginBottom: '32px' }}>

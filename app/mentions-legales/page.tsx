@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
+import CountdownBar from '@/components/layout/CountdownBar';
 
 export const metadata: Metadata = {
   title: 'Mentions légales — Koris Digital',
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
 export default function MentionsLegales() {
   return (
     <>
+      <CountdownBar />
       <Navbar />
       <main>
         <section className="section">

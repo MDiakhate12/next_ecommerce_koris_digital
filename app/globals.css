@@ -15,8 +15,8 @@
   --green:   #4ade80;
   --radius:  14px;
   --fs-xl:   clamp(2.4rem, 5.5vw, 4rem);
-  --fs-lg:   clamp(1.7rem, 3.5vw, 2.4rem);
-  --fs-md:   clamp(1.1rem, 2vw, 1.3rem);
+  --fs-lg:   clamp(1.2rem, 3.0vw, 1.9rem);
+  --fs-md:   clamp(0.94rem, 1.97vw, 1rem);
 }
 
 html { scroll-behavior: smooth; }
@@ -48,7 +48,7 @@ img { max-width: 100%; display: block; }
   margin-bottom: 20px;
 }
 
-.section { padding: 90px 0; }
+.section { padding: 40px 0; }
 .section--tight { padding: 60px 0; }
 
 .divider { height: 1px; background: var(--border); margin: 0 24px; }
@@ -103,7 +103,7 @@ img { max-width: 100%; display: block; }
 .nav__cta:hover { opacity: .85; }
 
 /* HERO */
-.hero { position: relative; padding: 184px 0 100px; text-align: center; overflow: hidden; }
+.hero { position: relative; padding: 150px 0 100px; text-align: center; overflow: hidden; }
 .hero .glow-purple { top: -200px; left: 50%; transform: translateX(-50%); }
 .hero__eyebrow {
   display: inline-flex; align-items: center; gap: 8px;

@@ -16,7 +16,7 @@ export default function Timeline() {
       <div className="container">
         <Tag>Le déroulement</Tag>
         <h2 className="section__title">7 jours. Étape par étape.</h2>
-        <p className="section__subtitle">Un processus clair, prévisible et rassurant : vous savez exactement où on en est chaque jour.</p>
+        <p className="section__subtitle">Vous savez exactement où on en est chaque jour.</p>
         <div className="timeline">
           {days.map((d) => (
             <div className="timeline__item" key={d.day}>

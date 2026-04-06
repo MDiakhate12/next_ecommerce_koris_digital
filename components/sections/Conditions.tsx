@@ -1,7 +1,7 @@
 import Tag from '@/components/ui/Tag';
 
 const conditions = [
-  { icon: 'ph-paint-brush', title: 'Template premium personnalisé', desc: "Commencez par un design adapté et engageant." },
+  { icon: 'ph-paint-brush', title: 'Template premium personnalisé', desc: "Commencez par un design adapté." },
   { icon: 'ph-package', title: 'Maximum 20 produits', desc: 'Pour garantir la qualité et le délai de 7 jours.' },
   { icon: 'ph-note-pencil', title: 'Contenus fournis par vous', desc: 'Images et logo : vous préparez, on fait le reste.' },
   { icon: 'ph-arrows-clockwise', title: '1 cycle de modifications inclus', desc: 'On teste, on ajuste, on valide.' },
@@ -14,8 +14,8 @@ export default function Conditions() {
     <section className="section conditions">
       <div className="container">
         <Tag>Transparence totale</Tag>
-        <h2 className="section__title">Ce qu&apos;il faut savoir<br />avant de postuler.</h2>
-        <p className="section__subtitle">Cette offre est rendue possible grâce à un cadre précis. Pas de surprise, pas de mauvaise découverte.</p>
+        <h2 className="section__title">Ce qu&apos;il faut savoir avant de postuler.</h2>
+        <p className="section__subtitle">On met le cadre pour garantir la qualité de la prestation.</p>
         <div className="conditions__grid">
           {conditions.map((c) => (
             <div className="condition-item" key={c.title}>
