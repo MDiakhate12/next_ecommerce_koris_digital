@@ -1,70 +1,111 @@
 'use client';
-import { useState, FormEvent } from 'react';
+import { useState, useEffect, useRef, FormEvent } from 'react';
+import emailjs from '@emailjs/browser';
 import Tag from '@/components/ui/Tag';
-import { FORM_ENDPOINT } from '@/lib/constants';
 
 export default function ContactForm() {
   const [submitted, setSubmitted] = useState(false);
-  const [error, setError] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const successRef = useRef<HTMLDivElement>(null);
+  const formRef = useRef<HTMLFormElement>(null);
+  const prenomRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (submitted && successRef.current) {
+      successRef.current.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }, [submitted]);
+
+  useEffect(() => {
+    function handleClick(e: MouseEvent) {
+      const link = (e.target as Element).closest('a[href="#formulaire"]');
+      if (link) {
+        setTimeout(() => prenomRef.current?.focus({ preventScroll: true }), 500);
+      }
+    }
+    document.addEventListener('click', handleClick);
+    return () => document.removeEventListener('click', handleClick);
+  }, []);
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
     setLoading(true);
-    setError(false);
+    setErrorMsg(null);
 
     const data = {
-      prenom:   (form.elements.namedItem('prenom') as HTMLInputElement).value,
-      nom:      (form.elements.namedItem('nom') as HTMLInputElement).value,
-      email:    (form.elements.namedItem('email') as HTMLInputElement).value,
-      activite: (form.elements.namedItem('activite') as HTMLSelectElement).value,
-      produits: (form.elements.namedItem('produits') as HTMLInputElement).value,
-      budget:   (form.elements.namedItem('budget') as HTMLSelectElement).value,
-      dispo:    (form.elements.namedItem('dispo') as HTMLSelectElement).value,
-      message:  (form.elements.namedItem('message') as HTMLTextAreaElement).value,
-      _subject: 'Nouvelle candidature — Koris Digital',
-      _captcha: 'false',
+      prenom:       (form.elements.namedItem('prenom') as HTMLInputElement).value,
+      nom:          (form.elements.namedItem('nom') as HTMLInputElement).value,
+      email:        (form.elements.namedItem('email') as HTMLInputElement).value,
+      activite:     (form.elements.namedItem('activite') as HTMLSelectElement).value,
+      budget:       (form.elements.namedItem('budget') as HTMLSelectElement).value,
+      emailParrain: (form.elements.namedItem('emailParrain') as HTMLInputElement).value || undefined,
     };
 
     try {
-      const res = await fetch(FORM_ENDPOINT, {
+      // 1. Sauvegarde en base MongoDB
+      const res = await fetch('/api/inscriptions', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),
       });
-      if (!res.ok) throw new Error('server');
+      const json = await res.json();
+      if (!res.ok) {
+        setErrorMsg(json.error ?? 'Une erreur est survenue.');
+        return;
+      }
+
+      // 2. Envoi emails via EmailJS (non bloquant sur l'UX)
+      const serviceId       = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID!;
+      const templateId      = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID!;
+      const templateIdAdmin = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ADMIN_ID!;
+      const publicKey       = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY!;
+
+      if (serviceId && publicKey && formRef.current) {
+        // Email au candidat
+        if (templateId) {
+          emailjs.sendForm(serviceId, templateId, formRef.current, { publicKey })
+            .catch((err) => console.warn('[EmailJS client]', err));
+        }
+        // Notification admin
+        if (templateIdAdmin) {
+          emailjs.sendForm(serviceId, templateIdAdmin, formRef.current, { publicKey })
+            .catch((err) => console.warn('[EmailJS admin]', err));
+        }
+      }
+
+      window.dispatchEvent(new Event('inscription:success'));
       setSubmitted(true);
     } catch {
-      setError(true);
+      setErrorMsg('Une erreur est survenue. Merci de réessayer ou de me contacter sur WhatsApp.');
     } finally {
       setLoading(false);
     }
   }
 
   return (
-    <section className="section form-section" id="formulaire">
+    <section className="section form-section">
       <div className="container">
-        <Tag>Candidature</Tag>
-        <h2 className="form-section__title">Postulez maintenant.</h2>
+        <Tag><span id="formulaire">Candidature</span></Tag>
         <p className="form-section__sub">
-          Remplissez ce formulaire. Je reviens vers vous sous 24h pour valider votre profil et démarrer.
+        ✔Je remplis les conditions · ✔Je postule
         </p>
         <div className="form-card">
           {submitted ? (
-            <div style={{ textAlign: 'center', padding: '40px 0' }}>
+            <div ref={successRef} style={{ textAlign: 'center', padding: '40px 0' }}>
               <div style={{ fontSize: '2.5rem', marginBottom: '16px' }}>🎉</div>
               <h3 style={{ fontSize: '1.3rem', fontWeight: 800, marginBottom: '10px' }}>Candidature reçue !</h3>
               <p style={{ color: 'var(--muted)', fontSize: '.95rem', maxWidth: '340px', margin: '0 auto', lineHeight: '1.65' }}>
-                Je reviens vers vous sous 24h pour valider votre profil et planifier le démarrage.
+                Gardez votre téléphone au bout des doigts : nous répondons sous 24h pour valider votre profil et planifier le démarrage.
               </p>
             </div>
           ) : (
-            <form onSubmit={handleSubmit}>
+            <form ref={formRef} onSubmit={handleSubmit}>
               <div className="form__row">
                 <div className="form__group">
                   <label className="form__label" htmlFor="prenom">Prénom</label>
-                  <input type="text" id="prenom" name="prenom" className="form__input" placeholder="Marie" required />
+                  <input ref={prenomRef} type="text" id="prenom" name="prenom" className="form__input" placeholder="Marie" required />
                 </div>
                 <div className="form__group">
                   <label className="form__label" htmlFor="nom">Nom</label>
@@ -87,10 +128,6 @@ export default function ContactForm() {
                 </select>
               </div>
               <div className="form__group">
-                <label className="form__label" htmlFor="produits">Que vendez-vous ?</label>
-                <input type="text" id="produits" name="produits" className="form__input" placeholder="Ex : bijoux faits main, formations en ligne, vêtements…" required />
-              </div>
-              <div className="form__group">
                 <label className="form__label" htmlFor="budget">Budget</label>
                 <select id="budget" name="budget" className="form__select" required defaultValue="">
                   <option value="" disabled>Votre option de paiement</option>
@@ -100,24 +137,25 @@ export default function ContactForm() {
                 </select>
               </div>
               <div className="form__group">
-                <label className="form__label" htmlFor="dispo">Disponibilité</label>
-                <select id="dispo" name="dispo" className="form__select" required defaultValue="">
-                  <option value="" disabled>Quand pouvez-vous démarrer ?</option>
-                  <option>Cette semaine</option>
-                  <option>La semaine prochaine</option>
-                  <option>Dans 2 semaines</option>
-                </select>
+                <label className="form__label" htmlFor="emailParrain">
+                  Vous avez été parrainé(e) ?{' '}
+                  <span style={{ color: 'var(--muted)', fontWeight: 400, textTransform: 'none', letterSpacing: 0 }}>— optionnel</span>
+                </label>
+                <input
+                  type="email"
+                  id="emailParrain"
+                  name="emailParrain"
+                  className="form__input"
+                  placeholder="Email de la personne qui vous a recommandé"
+                />
               </div>
-              <div className="form__group">
-                <label className="form__label" htmlFor="message">Dites-moi en 2 lignes pourquoi vous avez besoin d&apos;une boutique en ligne</label>
-                <textarea id="message" name="message" className="form__textarea" placeholder="Mon objectif est de…" required></textarea>
-              </div>
+
               <button type="submit" className="form__submit" disabled={loading}>
                 {loading ? 'Envoi en cours…' : 'Envoyer ma candidature →'}
               </button>
-              {error && (
+              {errorMsg && (
                 <p style={{ display: 'block', marginTop: '14px', fontSize: '.85rem', color: 'var(--red)', textAlign: 'center' }}>
-                  Une erreur est survenue. Merci de réessayer ou de me contacter directement sur WhatsApp.
+                  {errorMsg}
                 </p>
               )}
               <p className="form__note">✔ Réponse sous 24h · ✔ Aucun engagement avant validation · ✔ 0 spam</p>

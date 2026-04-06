@@ -5,25 +5,23 @@ export default function Empathy() {
   return (
     <section className="section empathy">
       <div className="container">
-        <Tag>Je vous comprends</Tag>
+        <Tag>Une offre adaptée à tous les budgets</Tag>
         <h2 className="empathy__title">
           Vous avez une activité.<br />
           Il vous manque juste la vitrine.
         </h2>
         <p className="empathy__body">
-          Vous êtes freelance, artisan, créateur ou e-commerçant en démarrage.
-          Vous savez exactement ce que vous vendez — mais vos ventes dépendent encore
-          des réseaux sociaux, du bouche-à-oreille, ou du temps que vous n&apos;avez pas.
+          La réalité quand on est freelance, artisan, petit producteur, créateur de contenu en début d'activité ou avec peu de budget :
         </p>
         <ul className="pain-list">
-          <li><span className="icon"><i className="ph ph-prohibit"></i></span> Les agences demandent 2 000€, 3 000€ ou plus — hors budget.</li>
-          <li><span className="icon"><i className="ph ph-timer"></i></span> Créer votre site vous-même prendrait des semaines sans garantie de résultat.</li>
-          <li><span className="icon"><i className="ph ph-trend-down"></i></span> Chaque jour sans boutique, c&apos;est des ventes perdues à vos concurrents.</li>
-          <li><span className="icon"><i className="ph ph-question"></i></span> Vous ne savez pas par où commencer : hébergement, paiements, SEO…</li>
+          <li><span className="icon feature-item__icon"><i className="ph ph-prohibit"></i></span> Les agences demandent 2 000€, 3 000€ ou plus (hors budget).</li>
+          <li><span className="icon feature-item__icon"><i className="ph ph-timer"></i></span> Créer votre site vous-même prendrait des semaines sans garantie de résultat.</li>
+          <li><span className="icon feature-item__icon"><i className="ph ph-trend-down"></i></span> Chaque jour sans boutique, c&apos;est des ventes perdues à vos concurrents.</li>
+          <li><span className="icon feature-item__icon"><i className="ph ph-question"></i></span> Vous ne savez pas par où commencer : hébergement, facturation, SEO…</li>
         </ul>
         <p className="empathy__bridge">
-          J&apos;ai moi-même vécu cette situation. C&apos;est exactement pourquoi j&apos;ai créé
-          <em>cette offre</em> : vous permettre de passer ce cap rapidement,
+          C&apos;est exactement pourquoi nous avons créé
+          &nbsp;<em>cette offre</em>&nbsp;: avoir votre boutique en ligne,
           sans vous ruiner, et avec un résultat professionnel dès la première semaine.
         </p>
         <div style={{ marginTop: '36px' }}>

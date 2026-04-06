@@ -13,8 +13,8 @@ export default function Results() {
   return (
     <section className="section results">
       <div className="container">
-        <Tag>Ce que ça change pour vous</Tag>
-        <h2 className="section__title">Dès la semaine prochaine,<br />votre business change de dimension.</h2>
+        <Tag>Avantages</Tag>
+        <h2 className="section__title">Ce que ça change pour vous.</h2>
         <div className="results-grid">
           {results.map((r) => (
             <div className="result-card" key={r.title}>
