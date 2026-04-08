@@ -19,7 +19,8 @@
       "Bash(/Users/mdiakhate.externe/.nvm/versions/node/v24.14.1/bin/node /Users/mdiakhate.externe/.nvm/versions/node/v24.14.1/bin/npm install --save-dev @types/nodemailer)",
       "Bash(/Users/mdiakhate.externe/.nvm/versions/node/v24.14.1/bin/node /Users/mdiakhate.externe/.nvm/versions/node/v24.14.1/bin/npm install @emailjs/browser)",
       "Bash(/Users/mdiakhate.externe/.nvm/versions/node/v24.14.1/bin/npm run:*)",
-      "Bash(PATH=\"/Users/mdiakhate.externe/.nvm/versions/node/v24.14.1/bin:$PATH\" npm run build)"
+      "Bash(PATH=\"/Users/mdiakhate.externe/.nvm/versions/node/v24.14.1/bin:$PATH\" npm run build)",
+      "WebFetch(domain:cdn.jsdelivr.net)"
     ]
   }
 }
